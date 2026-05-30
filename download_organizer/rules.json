@@ -1,0 +1,50 @@
+[
+  {
+    "name": "视频",
+    "extension": "mp4,mkv,avi,webm,mov,flv,wmv",
+    "target": "Video",
+    "enabled": true
+  },
+  {
+    "name": "音频",
+    "extension": "mp3,wav,flac,aac,ogg,wma,m4a",
+    "target": "Music",
+    "enabled": true
+  },
+  {
+    "name": "图片",
+    "extension": "jpg,jpeg,png,gif,bmp,webp,svg,ico",
+    "target": "Images",
+    "enabled": true
+  },
+  {
+    "name": "文档",
+    "extension": "pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,md",
+    "target": "Documents",
+    "enabled": true
+  },
+  {
+    "name": "压缩包",
+    "extension": "zip,rar,7z,tar,gz,bz2",
+    "target": "Compressed",
+    "enabled": true
+  },
+  {
+    "name": "电子书",
+    "extension": "epub,mobi,azw3",
+    "target": "Books",
+    "enabled": true
+  },
+  {
+    "name": "程序",
+    "extension": "exe,apk,msi,bat,cmd,sh,deb,rpm,dmg,pkg",
+    "target": "Application",
+    "enabled": true
+  },
+  {
+    "name": "代码",
+    "extension": "py,js,java,cpp,c,h,php,html,css,json,yml,sql,jsonl",
+    "target": "Code",
+    "enabled": true
+  }
+]

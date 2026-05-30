@@ -1,0 +1,16 @@
+.claude/
+.superpowers/
+__pycache__/
+*.pyc
+*.pyo
+download_organizer/config.json
+# Ignore loose files at repo root
+/*.png
+/*.jpg
+/*.svg
+/*.ico
+/*.docx
+/*.txt
+# Ignore diagnostic/temp files
+docx_output.txt
+Automatic file/

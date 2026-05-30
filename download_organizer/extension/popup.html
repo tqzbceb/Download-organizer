@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下载分类助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <div id="header">
+      <div class="header-left">
+        <span id="title">下载分类助手</span>
+        <span id="connection-dot" title="桌面端连接状态">●</span>
+      </div>
+      <div class="header-right">
+        <span id="pending-badge" class="hidden">0</span>
+      </div>
+    </div>
+    <div id="connection-text">检查连接中... · <span id="browser-name">-</span></div>
+
+    <!-- Tab Bar -->
+    <div id="tab-bar">
+      <div class="tab active" data-tab="downloads">下载记录</div>
+      <div class="tab" data-tab="settings">规则设置</div>
+    </div>
+
+    <!-- Tab: Downloads -->
+    <div id="tab-downloads" class="tab-content active">
+      <div id="download-list"></div>
+      <div id="empty-state">暂无下载记录</div>
+    </div>
+
+    <!-- Tab: Settings -->
+    <div id="tab-settings" class="tab-content">
+      <!-- Rule form (hidden by default) -->
+      <div id="rule-form" class="hidden">
+        <input id="rule-name" placeholder="规则名称 (如: 视频)" />
+        <input id="rule-ext" placeholder="扩展名 (逗号分隔, 如: mp4,mkv)" />
+        <input id="rule-folder" placeholder="目标文件夹 (如: Video)" />
+        <div class="form-actions">
+          <button id="rule-form-cancel">取消</button>
+          <button id="rule-form-save" class="primary">保存</button>
+        </div>
+        <hr class="divider">
+      </div>
+
+      <!-- Rule table -->
+      <div id="rule-table-wrap">
+        <table id="rule-table">
+          <thead>
+            <tr>
+              <th style="width:36px">启用</th>
+              <th>名称</th>
+              <th>扩展名</th>
+              <th>目标</th>
+              <th style="width:80px">操作</th>
+            </tr>
+          </thead>
+          <tbody id="rule-tbody"></tbody>
+        </table>
+        <div id="rule-empty" class="hidden">暂无规则，点击下方添加</div>
+      </div>
+
+      <button id="add-rule-btn" class="primary add-btn">+ 添加规则</button>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer">
+      <span id="footer-text">双击托盘图标打开桌面端</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

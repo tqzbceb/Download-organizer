@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "下载分类助手",
+  "version": "1.0.0",
+  "description": "与桌面端联动，下载完成后自动分类并弹出通知",
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "下载分类助手"
+  },
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "permissions": [
+    "downloads",
+    "downloads.open",
+    "notifications",
+    "storage",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "http://localhost:9876/*",
+    "http://127.0.0.1:9876/*"
+  ]
+}

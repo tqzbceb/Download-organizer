@@ -1,0 +1,140 @@
+/* Dark theme — consistent with desktop app */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 380px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: #1a1a1a;
+  color: #ccc;
+  font-size: 12px;
+  overflow-x: hidden;
+}
+
+#app { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+
+/* ---- Header ---- */
+
+#header { display: flex; align-items: center; justify-content: space-between; }
+.header-left { display: flex; align-items: center; gap: 6px; }
+#title { font-size: 14px; font-weight: bold; color: #fff; }
+
+#connection-dot { font-size: 14px; cursor: default; }
+#connection-dot.connected { color: #4caf50; }
+#connection-dot.disconnected { color: #ff5555; }
+#connection-dot.checking { color: #ffa726; }
+
+#pending-badge {
+  background: #4a9eff; color: #fff; font-size: 10px; font-weight: bold;
+  border-radius: 8px; padding: 1px 6px; min-width: 16px; text-align: center;
+}
+#pending-badge.hidden { display: none; }
+
+#connection-text { font-size: 10px; color: #777; min-height: 14px; }
+
+/* ---- Tab Bar ---- */
+
+#tab-bar {
+  display: flex; border-bottom: 1px solid #333;
+  margin: 2px 0 6px;
+}
+
+.tab {
+  padding: 6px 14px; cursor: pointer; color: #888; font-size: 12px;
+  border-bottom: 2px solid transparent; user-select: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab:hover { color: #ccc; }
+.tab.active { color: #4a9eff; border-bottom-color: #4a9eff; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ---- Downloads Tab ---- */
+
+#download-list { display: flex; flex-direction: column; gap: 5px; max-height: 320px; overflow-y: auto; }
+
+.download-item {
+  background: #2b2b2b; border: 1px solid #333; border-radius: 5px; padding: 7px 8px;
+  transition: border-color 0.15s;
+}
+.download-item:hover { border-color: #4a9eff; }
+.dl-filename { font-size: 12px; color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dl-meta { font-size: 10px; color: #777; margin-top: 2px; display: flex; justify-content: space-between; }
+.dl-tag {
+  display: inline-block; font-size: 9px; padding: 1px 5px; border-radius: 3px;
+  background: #4a9eff22; color: #8ab4f8; border: 1px solid #4a9eff44;
+}
+.dl-actions { display: flex; gap: 4px; margin-top: 4px; }
+.dl-actions button {
+  background: #3c3c3c; color: #ccc; border: 1px solid #555; border-radius: 3px;
+  padding: 3px 10px; font-size: 10px; cursor: pointer;
+}
+.dl-actions button:hover { background: #4a4a4a; border-color: #8ab4f8; }
+
+#empty-state { text-align: center; color: #555; padding: 20px 0; font-size: 12px; }
+#empty-state.hidden { display: none; }
+
+/* ---- Settings Tab ---- */
+
+#rule-form { margin-bottom: 2px; }
+#rule-form.hidden { display: none; }
+#rule-form input {
+  display: block; width: 100%; margin-bottom: 5px;
+  background: #2b2b2b; color: #ddd; border: 1px solid #444; border-radius: 4px;
+  padding: 6px 8px; font-size: 12px; outline: none;
+}
+#rule-form input:focus { border-color: #4a9eff; }
+#rule-form input::placeholder { color: #555; }
+
+.form-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 2px; }
+.form-actions button {
+  padding: 5px 16px; border: none; border-radius: 4px; font-size: 11px; cursor: pointer;
+}
+.form-actions button { background: #444; color: #ccc; }
+.form-actions button.primary { background: #4a9eff; color: #fff; font-weight: 600; }
+
+.divider { border: none; border-top: 1px solid #333; margin: 6px 0; }
+
+/* Rule table */
+#rule-table-wrap { max-height: 260px; overflow-y: auto; margin-bottom: 4px; }
+
+#rule-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+#rule-table th {
+  background: #222; color: #888; font-weight: 600; text-align: left;
+  padding: 5px 4px; border-bottom: 1px solid #333; position: sticky; top: 0;
+}
+#rule-table td { padding: 4px; border-bottom: 1px solid #2a2a2a; color: #bbb; }
+#rule-table tbody tr:hover td { background: #252525; }
+#rule-table td input[type="checkbox"] { cursor: pointer; }
+
+.rule-actions { display: flex; gap: 2px; }
+.rule-actions button {
+  background: none; border: none; color: #777; cursor: pointer;
+  font-size: 13px; padding: 0 3px; line-height: 1;
+}
+.rule-actions button:hover { color: #4a9eff; }
+.rule-actions button.danger:hover { color: #ff5555; }
+
+#rule-empty { text-align: center; color: #555; padding: 16px 0; font-size: 11px; }
+#rule-empty.hidden { display: none; }
+
+.add-btn {
+  width: 100%; padding: 6px; border: none; border-radius: 4px;
+  font-size: 11px; cursor: pointer;
+}
+.add-btn.primary { background: #4a9eff; color: #fff; font-weight: 600; }
+.add-btn:hover { opacity: 0.85; }
+
+/* ---- Footer ---- */
+
+#footer { text-align: center; padding-top: 4px; }
+#footer-text { font-size: 9px; color: #444; }
+
+/* ---- Scrollbar ---- */
+#download-list::-webkit-scrollbar,
+#rule-table-wrap::-webkit-scrollbar { width: 4px; }
+#download-list::-webkit-scrollbar-track,
+#rule-table-wrap::-webkit-scrollbar-track { background: transparent; }
+#download-list::-webkit-scrollbar-thumb,
+#rule-table-wrap::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
